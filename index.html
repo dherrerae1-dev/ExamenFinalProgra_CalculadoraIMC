@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de IMC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8f5e9;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+    .caja {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      border: 2px solid #4caf50;
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #81c784;
+      border-radius: 5px;
+    }
+    button {
+      width: 95%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #1b5e20;
+    }
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #1b5e20;
+    }
+    img {
+      width: 100%;
+      margin-top: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caja">
+    <h2>Calculadora de IMC</h2>
+
+    <input type="number" id="peso" placeholder="Peso en kg (ej. 70)" step="0.1">
+    <input type="number" id="altura" placeholder="Altura en metros (ej. 1.70)" step="0.01">
+
+    <button onclick="calcularIMC()">Calcular</button>
+
+    <div id="resultado"></div>
+
+    <img src="referencia-imc.jpg" alt="Referencia de IMC">
+  </div>
+
+  <script>
+    function calcularIMC() {
+      let peso = parseFloat(document.getElementById("peso").value);
+      let altura = parseFloat(document.getElementById("altura").value);
+      let resultado = document.getElementById("resultado");
+
+      if (!peso || !altura || peso <= 0 || altura <= 0) {
+        resultado.innerHTML = "Por favor ingresa datos válidos.";
+        return;
+      }
+
+      let imc = peso / (altura * altura);
+      let mensaje = "";
+
+      if (imc < 18.5) {
+        mensaje = "Bajo peso";
+      } else if (imc < 25) {
+        mensaje = "Peso normal";
+      } else if (imc < 30) {
+        mensaje = "Sobrepeso";
+      } else if (imc < 35) {
+        mensaje = "Obesidad grado I";
+      } else if (imc < 40) {
+        mensaje = "Obesidad grado II";
+      } else {
+        mensaje = "Obesidad grado III";
+      }
+
+      resultado.innerHTML = "Tu IMC es: " + imc.toFixed(2) + "<br>Interpretación: " + mensaje;
+    }
+  </script>
+
+</body>
+</html>
